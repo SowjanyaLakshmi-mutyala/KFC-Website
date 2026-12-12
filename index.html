@@ -1,0 +1,793 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KFC</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="sticky-top bg-white border-bottom">
+
+        <!-- Location Bar -->
+        <div class="border-bottom py-2 px-3">
+            <div class="container d-flex justify-content-between justify-content-md-center align-items-center gap-3">
+
+                <p class="mb-0 small">
+                    <i class="fa-solid fa-location-dot text-danger me-1"></i>
+                    Allow location access for local store menu and promos
+                </p>
+
+                <button type="button"
+                    class="btn btn-dark btn-sm rounded-pill px-3 fw-semibold text-nowrap"
+                    data-bs-toggle="modal"
+                    data-bs-target="#locationModal">
+                    Set Location
+                </button>
+
+            </div>
+        </div>
+
+       
+<!-- Navigation Bar -->
+<nav class="navbar bg-white py-2">
+    <div class="container kfc-navbar">
+
+        <!-- Hamburger: Mobile Only -->
+        <button class="btn hamburger-btn d-md-none"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#kfcMenu"
+            aria-label="Open menu">
+
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- KFC Logo -->
+        <a class="navbar-brand kfc-logo" href="#">
+            KFC
+        </a>
+
+        <!-- Desktop Navigation: Laptop Only -->
+        <div class="desktop-links d-none d-md-flex align-items-center">
+
+            <a class="nav-link fw-bold text-dark" href="#menu">
+                Menu
+            </a>
+
+            <a class="nav-link fw-bold text-dark" href="#deals">
+                Deals
+            </a>
+
+        </div>
+
+        <!-- Desktop Sign In -->
+        <div class="desktop-signin d-none d-md-flex align-items-center">
+
+            <a href="#"
+                class="text-dark text-decoration-none fw-bold"
+                data-bs-toggle="modal"
+                data-bs-target="#signInModal">
+
+                <i class="fa-regular fa-circle-user fs-5 me-2"></i>
+                Sign In
+            </a>
+
+        </div>
+
+        <!-- Bucket: Both Mobile and Desktop -->
+        <a href="#" class="bucket-icon">
+            <i class="fa-solid fa-bucket"></i>
+            <span>0</span>
+        </a>
+
+    </div>
+</nav>
+
+    </header>
+
+<!-- KFC Mobile Offcanvas Menu -->
+<div class="offcanvas offcanvas-start kfc-offcanvas"
+     tabindex="-1"
+     id="kfcMenu"
+     aria-labelledby="kfcMenuLabel">
+
+    <!-- Menu Header -->
+    <div class="menu-header">
+
+        <!-- Close Button -->
+        <button type="button"
+            class="btn close-menu"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close">
+
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <!-- Three Red Stripes -->
+        <div class="kfc-stripes">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <!-- Bucket Icon -->
+        <a href="#" class="bucket-icon me-3">
+            <i class="fa-solid fa-bucket"></i>
+            <span>0</span>
+        </a>
+
+    </div>
+
+    <!-- Menu Body -->
+    <div class="offcanvas-body">
+
+        <h1 class="cookin-heading" id="kfcMenuLabel">
+            LET'S GET<br>COOKIN'
+        </h1>
+
+        <!-- Sign In -->
+        <a href="#"
+           class="signin-link"
+           data-bs-toggle="modal"
+           data-bs-target="#signInModal">
+
+            <i class="fa-regular fa-circle-user"></i>
+
+            Sign in / Sign up
+
+            <span>⟶</span>
+        </a>
+
+        <!-- Menu Card -->
+        <a href="#menu"
+           class="side-menu-card"
+           data-bs-dismiss="offcanvas">
+
+            <span>MENU</span>
+
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500"
+                 alt="KFC Burger">
+        </a>
+
+        <!-- Deals Card -->
+        <a href="#deals"
+           class="side-menu-card"
+           data-bs-dismiss="offcanvas">
+
+            <span>DEALS</span>
+
+            <img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=500"
+                 alt="Chicken Deals">
+        </a>
+
+        <!-- Support Section -->
+        <div class="support-section">
+
+            <details open>
+
+                <summary>SUPPORT</summary>
+
+                <div class="support-links">
+
+                    <a href="#">❯ &nbsp; Get Help</a>
+
+                    <a href="#">Contact Us</a>
+
+                    <a href="#">KFC Feedback</a>
+
+                    <a href="#">Privacy Center</a>
+
+                </div>
+
+            </details>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+    <!-- Start Order Section -->
+    <section class="bg-dark text-white py-3 text-center">
+
+        <div class="container d-flex flex-column flex-md-row justify-content-center align-items-center gap-3">
+
+            <span class="fw-bolder small text-uppercase">
+                Let's order for delivery, pick up, or dine-in
+            </span>
+
+            <button type="button"
+                class="btn btn-kfc-red rounded-pill px-4 py-2 fw-bold"
+                data-bs-toggle="modal"
+                data-bs-target="#orderModal">
+                Start Order
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Browse Menu Categories -->
+    <section id="menu" class="container py-5">
+
+        <div class="d-flex align-items-center mb-4">
+            <h2 class="fw-bolder text-uppercase mb-0 me-3">
+                Browse Menu Categories
+            </h2>
+            <hr class="flex-grow-1 border-secondary">
+        </div>
+
+        <div class="row g-3 g-md-4">
+
+            <!-- Wednesday Special -->
+           <!-- Wednesday Special -->
+<div class="col-12 col-lg-6">
+
+    <div class="category-card">
+
+        <img src="https://images.ctfassets.net/wtodlh47qxpt/5vqLKmoXbgMZeM7v2ZAOYt/8ab3efe0f981c7c799b4359f3c511319/KFC-Wednesday-Special-app.jpg.jpeg"
+             alt="Wednesday Special">
+
+        <h5 class="category-title">Wednesday Special</h5>
+
+    </div>
+
+</div>
+            <!-- Featured Categories -->
+            <div class="col-12 col-lg-6">
+
+                <div class="row g-3 g-md-4">
+
+                    <div class="col-6">
+                        <div class="category-card">
+                            <img src="https://images.ctfassets.net/wtodlh47qxpt/782tSItfC1k71car62R8tO/8384bf065c922a466ba3d6db09473e26/Dynamite_without_noodle_-_465x327px.jpg"
+                                alt="Double Chicken Dynamite">
+                            <h5 class="category-title">Double Chicken Dynamite</h5>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="category-card">
+                            <img src="https://images.ctfassets.net/wtodlh47qxpt/OsPG6HEPTSKOCHku4cNPK/18318ba3f9be3f47f60721687a719dda/Shawowrma_wrap_LSM_465x327.jpg"
+                                alt="Shawarma Specials">
+                            <h5 class="category-title">Showorma Specials</h5>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="category-card">
+                            <img src="https://images.ctfassets.net/wtodlh47qxpt/4AcPJzGNNxfXiF1rWvlydj/2a8548a717ff678fbfb0d881b7367ba8/KFC-Gold-Burger-White-Category-23MAY_4.jpg"
+                                alt="Gold Edition">
+                            <h5 class="category-title">Gold Edition</h5>
+                        </div>
+                    </div>
+
+                    <div class="col-6">
+                        <div class="category-card">
+                            <img src="https://images.ctfassets.net/wtodlh47qxpt/42UokWa5EY64O5LYfls7JK/e244ade564ef542893244750bcfb9bb8/KFC-category-EPIC-Bucket-3_Wednesday-Special-15-PC-Bucket_-28th-JAN.jpg"
+                                alt="Epic Bucket">
+                            <h5 class="category-title">Epic Bucket of the Day</h5>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Other Menu Categories -->
+            <div class="col-6 col-lg-3">
+                <div class="category-card">
+                    <img src="https://images.ctfassets.net/wtodlh47qxpt/kD0f6H7HAq0EMwgOjJDbM/ffbc789e612f72a85e0da0aea320379e/D-PR00001002.jpg?h=300&w=400&fm=webp&fit=fill"
+                        alt="Box Meals">
+                    <h5 class="category-title">Box Meals</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="category-card">
+                    <img src="https://images.ctfassets.net/wtodlh47qxpt/11grD7TEH2syVMq0Wlk3lD/0dd12ac1551a6f184e14a5a405db8183/KFC-Variety-Bucket.jpg"
+                        alt="Variety Buckets">
+                    <h5 class="category-title">Variety Buckets</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="category-card">
+                    <img src="https://images.ctfassets.net/wtodlh47qxpt/2A4wJjZ8ZvCyj7RSxI3iTk/f403b8ceb2f120bf7ef36d5a913ddf6f/KFC-White-Chicken-Bucket.jpg"
+                        alt="Chicken Buckets">
+                    <h5 class="category-title">Chicken Buckets</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="category-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS72A0Q_2w3QNy_7T4kIYpdVn0tulH0CN0fNULxl4BdTFB7TuOL5HlotA8&s=10"
+                        alt="Burgers">
+                    <h5 class="category-title">Burgers</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="category-card">
+                    <img src="https://images.ctfassets.net/wtodlh47qxpt/17ISsnLKJvcyiikLS9NUn4/4d5eb1c0e0efc8e0d1b2e1b1809edc3d/KFC-Category-Images-465-X-327-Grilled_Chicken.jpg"
+                        alt="Grilled Chicken">
+                    <h5 class="category-title">Grilled Chicken</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="category-card">
+                    <img src="https://images.ctfassets.net/wtodlh47qxpt/7tEmaFwdTOKmVNf724nD21/cb386eac4c508bce817d3daa22a1d3b6/KFC-rice-bowl.jpg"
+                        alt="Rice Bowlz">
+                    <h5 class="category-title">Rice Bowlz</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="category-card">
+                    <img src="https://images.ctfassets.net/wtodlh47qxpt/1cS5c1DDcmYuwT0g2edC3f/48712d8b753b8cb6c6abd662398fec70/KFC-Beverages.jpg?fm=webp&fit=fill"
+                        alt="Desserts">
+                    <h5 class="category-title">Desserts &amp; Beverages</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="category-card">
+                    <img src="https://images.ctfassets.net/wtodlh47qxpt/169o6qKazOgakFLMKkHUGY/d9d657af816a140bdaf3f5a7d64e3ef7/KFC-Veg.jpg?fm=webp&fit=fill"
+                        alt="Veg">
+                    <h5 class="category-title">Veg</h5>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="category-card">
+                    <img src="https://images.ctfassets.net/wtodlh47qxpt/5VQAImh8fghx8cYtmjRBxu/050c6b65545546ecca314321a5dddc15/CAT89?fm=webp&fit=fill"
+                        alt="Sides">
+                    <h5 class="category-title">Sides &amp; Rolls</h5>
+                </div>
+            </div>
+
+          
+
+
+
+<div class="col-6 col-lg-9">
+    <div class="category-card d-flex flex-column justify-content-center align-items-center p-4 text-center">
+
+        <img src="https://spng.pngfind.com/pngs/s/252-2520633_eng-kfc-hd-png-download.png"
+             alt="It's finger lickin' good"
+             class="img-fluid mb-3"
+             style="max-width: 250px;">
+
+        <a href="#menu" class="text-dark fw-bold text-decoration-none">
+            View All Menu &rarr;
+        </a>
+
+    </div>
+</div>
+
+
+
+    </section>
+
+    <!-- Offers Section -->
+    <section id="deals" class="container py-5">
+
+        <div class="kfc-stripes mb-3 text-center text-md-start">
+            <span></span><span></span><span></span>
+        </div>
+
+        <h2 class="fw-bolder text-uppercase text-center text-md-start mb-4">
+            Save More As You Order
+        </h2>
+
+        
+           
+           
+          <!-- BOOTSTRAP CAROUSEL -->
+    <div id="kfcOfferCarousel"
+         class="carousel slide"
+         data-bs-ride="false"
+         data-bs-interval="false"
+         data-bs-wrap="false">
+
+        <div class="carousel-inner">
+
+            <!-- SLIDE 1: CARDS 1, 2, 3 -->
+            <div class="carousel-item active">
+
+                <div class="kfc-offers-track">
+
+                    <!-- CARD 1 -->
+                    <div class="kfc-offer-card">
+
+                        <div class="kfc-offer-image">
+                            <img src="https://orderserv-kfc-assets.yum.com/15895bb59f7b4bb588ee933f8cd5344a/images/offers/xl/FREERPC.jpg?ver=79.96"
+                                 alt="Free Popcorn">
+                        </div>
+
+                        <div class="kfc-offer-content">
+                            <h4>FREE POPCORN (REG)</h4>
+                            <p>Min. Order Value 399</p>
+                            <a href="#">View Details</a>
+                            <button class="kfc-apply-btn">Apply Offer</button>
+                        </div>
+
+                    </div>
+
+                    <!-- CARD 2 -->
+                    <div class="kfc-offer-card">
+
+                        <div class="kfc-offer-image">
+                            <img src="https://orderserv-kfc-assets.yum.com/15895bb59f7b4bb588ee933f8cd5344a/images/offers/xl/FREESTRIPS.jpg?ver=80.07"
+                                 alt="Free Strips">
+                        </div>
+
+                        <div class="kfc-offer-content">
+                            <h4>FREE STRIPS (3PC)</h4>
+                            <p>Min. Order Value 499</p>
+                            <a href="#">View Details</a>
+                            <button class="kfc-apply-btn">Apply Offer</button>
+                        </div>
+
+                    </div>
+
+                    <!-- CARD 3 -->
+                    <div class="kfc-offer-card">
+
+                        <div class="kfc-offer-image">
+                            <img src="https://orderserv-kfc-assets.yum.com/15895bb59f7b4bb588ee933f8cd5344a/images/offers/xl/FREEROLL.jpg?ver=80.07"
+                                 alt="Chicken Roll">
+                        </div>
+
+                        <div class="kfc-offer-content">
+                            <h4>FREE DOUBLE CHICKEN ROLL</h4>
+                            <p>Min. Order Value 999</p>
+                            <a href="#">View Details</a>
+                            <button class="kfc-apply-btn">Apply Offer</button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- SLIDE 2: CARDS 4, 5 -->
+            <div class="carousel-item">
+
+                <div class="kfc-offers-track">
+
+                    <!-- CARD 4 -->
+                    <div class="kfc-offer-card">
+
+                        <div class="kfc-offer-image">
+                            <img src="https://orderserv-kfc-assets.yum.com/15895bb59f7b4bb588ee933f8cd5344a/images/offers/xl/KFC50B.jpg?ver=80.07"
+                                 alt="Delivery Coupon">
+                        </div>
+
+                        <div class="kfc-offer-content">
+                            <h4>DELIVERY COUPON</h4>
+                            <p>UPTO RS 100 OFF</p>
+                            <a href="#">View Details</a>
+                            <button class="kfc-apply-btn">Apply Offer</button>
+                        </div>
+
+                    </div>
+
+                    <!-- CARD 5 -->
+                    <div class="kfc-offer-card">
+
+                        <div class="kfc-offer-image">
+                            <img src="https://orderserv-kfc-assets.yum.com/15895bb59f7b4bb588ee933f8cd5344a/images/offers/xl/KFC50.jpg?ver=80.07"
+                                 alt="Delivery Discount">
+                        </div>
+
+                        <div class="kfc-offer-content">
+                            <h4>50% OFF ON DELIVERY</h4>
+                            <p>Min. Order Value 250</p>
+                            <a href="#">View Details</a>
+                            <button class="kfc-apply-btn">Apply Offer</button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- LEFT ARROW -->
+        <button class="carousel-control-prev"
+                type="button"
+                data-bs-target="#kfcOfferCarousel"
+                data-bs-slide="prev">
+
+            <span class="carousel-control-prev-icon"></span>
+            <span class="visually-hidden">Previous</span>
+
+        </button>
+
+        <!-- RIGHT ARROW -->
+        <button class="carousel-control-next"
+                type="button"
+                data-bs-target="#kfcOfferCarousel"
+                data-bs-slide="next">
+
+            <span class="carousel-control-next-icon"></span>
+            <span class="visually-hidden">Next</span>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+
+
+            
+           
+
+           
+
+    </section>
+
+    <!-- Location Modal -->
+    <div class="modal fade" id="locationModal" tabindex="-1" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Select Your Location</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="text" class="form-control" placeholder="Enter city or area">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-kfc-red rounded-pill px-4"
+                        data-bs-dismiss="modal">
+                        Confirm
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Order Modal -->
+    <div class="modal fade" id="orderModal" tabindex="-1" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content text-center p-3">
+
+                <div class="modal-header border-0">
+
+                    <h5 class="modal-title fw-bold mx-auto">
+                        Start Your Order
+                    </h5>
+
+                    <button type="button"
+                        class="btn-close position-absolute end-0 me-3"
+                        data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body d-grid gap-2">
+
+                    <button class="btn btn-outline-dark rounded-pill py-2 fw-bold"
+                        data-bs-dismiss="modal">Delivery</button>
+
+                    <button class="btn btn-outline-dark rounded-pill py-2 fw-bold"
+                        data-bs-dismiss="modal">Pick Up</button>
+
+                    <button class="btn btn-outline-dark rounded-pill py-2 fw-bold"
+                        data-bs-dismiss="modal">Dine-In</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Offer Details Modal -->
+    <div class="modal fade" id="offerModal" tabindex="-1" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Offer Terms &amp; Conditions</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    Valid on eligible online orders at participating KFC stores.
+                    Minimum order value applies before taxes and delivery charges.
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-dark rounded-pill px-4"
+                        data-bs-dismiss="modal">Close</button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Sign In Modal -->
+    <div class="modal fade" id="signInModal" tabindex="-1" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Sign In / Sign Up</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="tel" class="form-control mb-2"
+                        placeholder="Enter mobile number">
+
+                    <small class="text-muted">
+                        We'll send a verification code to view exclusive deals.
+                    </small>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-kfc-red rounded-pill px-4"
+                        data-bs-dismiss="modal">Continue</button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-4 mt-5">
+
+        <div class="container">
+
+            <div class="row">
+
+                <!-- Logo -->
+                <div class="col-lg-2 col-md-6 mb-4">
+
+                    <img src="https://assets-global.website-files.com/65c1a632382d9f9ed65d5312/65f901fa174624ddfe433a8d_KFC_SecondaryBrandLogo_RGB_BlackEdge_648pxx364px-01-p-2600.png"
+                        height="65" width="120" alt="KFC Logo">
+
+                </div>
+
+                <!-- Legal -->
+                <div class="col-lg-2 col-md-6 mb-4">
+
+                    <h5 class="mb-3">Legal</h5>
+
+                    <a class="foot" href="#">Terms and Conditions</a><br>
+                    <a class="foot" href="#">Privacy Center</a><br>
+                    <a class="foot" href="#">Disclaimer</a><br>
+                    <a class="foot" href="#">Caution Notice</a>
+
+                </div>
+
+                <!-- KFC India -->
+                <div class="col-lg-2 col-md-6 mb-4">
+
+                    <h5 class="mb-3">KFC India</h5>
+
+                    <a class="foot" href="#">About KFC</a><br>
+                    <a class="foot" href="#">KFC Care</a><br>
+                    <a class="foot" href="#">Careers</a><br>
+                    <a class="foot" href="#">Our Golden Past</a><br>
+                    <a class="foot" href="#">Responsible Disclosure</a>
+
+                </div>
+
+                <!-- KFC Food -->
+                <div class="col-lg-2 col-md-6 mb-4">
+
+                    <h5 class="mb-3">KFC Food</h5>
+
+                    <a class="foot" href="#">Menu</a><br>
+                    <a class="foot" href="#">Order Lookup</a><br>
+                    <a class="foot" href="#">Gift Card</a><br>
+                    <a class="foot" href="#">Nutrition &amp; Allergen</a>
+
+                </div>
+
+                <!-- Support -->
+                <div class="col-lg-1 col-md-6 mb-4">
+
+                    <h5 class="mb-3">Support</h5>
+
+                    <a class="foot" href="#">Get Help</a><br>
+                    <a class="foot" href="#">Contact Us</a><br>
+                    <a class="foot" href="#">KFC Feedback</a><br>
+                    <a class="foot" href="#">Privacy Center</a>
+
+                </div>
+
+                <!-- Find KFC -->
+                <div class="col-lg-2 col-md-6 mb-4">
+
+                    <p>
+                        <i class="fa-solid fa-location-dot text-danger me-2"></i>
+                        <a class="text-white" href="#">Find A KFC</a>
+                    </p>
+
+                </div>
+
+                <!-- App Store -->
+                <div class="col-lg-1 col-md-6 mb-4">
+
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                        class="store mb-3" alt="Google Play">
+
+                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+                        class="store" alt="App Store">
+
+                </div>
+
+            </div>
+
+            <hr class="border-secondary">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-8 text-center small text-secondary">
+                    Copyright &copy; KFC Corporation 2026 All rights reserved
+                </div>
+
+                <div class="col-md-4 text-center text-md-end mt-3 mt-md-0">
+
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-facebook-f"></i>
+                    <i class="fa-brands fa-x-twitter"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

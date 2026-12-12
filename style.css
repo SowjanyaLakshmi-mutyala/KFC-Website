@@ -1,0 +1,646 @@
+
+/* =================================
+   GENERAL STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Root Variables */
+:root {
+    --kfc-red: #e4002b;
+    --kfc-dark: #0b0a0a;
+    --kfc-card-bg: #f8f7f5;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--kfc-dark);
+    background: #fff;
+    overflow-x: hidden;
+}
+
+
+/* =================================
+   KFC NAVIGATION BAR
+================================= */
+
+.kfc-navbar {
+    display: flex;
+    align-items: center;
+    min-height: 90px;
+}
+
+/* Hamburger Button */
+.hamburger-btn {
+    font-size: 1.8rem;
+    padding: 0;
+    border: none;
+    color: #111;
+}
+
+/* KFC Logo */
+.kfc-navbar .kfc-logo {
+    margin: 0;
+}
+
+.kfc-logo {
+    color: var(--kfc-red) !important;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -1px;
+    font-size: 1.8rem;
+}
+
+/* Desktop Links */
+.desktop-links {
+    gap: 35px;
+    margin-left: 35px;
+}
+
+/* Desktop Sign In */
+.desktop-signin {
+    margin-left: auto;
+    margin-right: 35px;
+}
+
+/* Bucket Icon */
+.bucket-icon {
+    position: relative;
+    color: #111;
+    font-size: 2rem;
+    text-decoration: none;
+}
+
+.bucket-icon span {
+    position: absolute;
+    font-size: 12px;
+    font-weight: bold;
+    top: 8px;
+    left: 12px;
+    color: #111;
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE NAVBAR
+================================= */
+
+@media (max-width: 767px) {
+
+    .kfc-navbar {
+        min-height: 65px;
+        justify-content: space-between;
+        position: relative;
+    }
+
+    .kfc-navbar .kfc-logo {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .bucket-icon {
+        margin-left: auto;
+    }
+}
+
+
+/* =================================
+   DESKTOP NAVBAR
+================================= */
+
+@media (min-width: 768px) {
+
+    .kfc-navbar .kfc-logo {
+        position: static;
+        transform: none;
+    }
+
+}
+
+
+/* =================================
+   KFC RED BUTTON
+================================= */
+
+.btn-kfc-red {
+    background-color: var(--kfc-red);
+    color: #fff;
+    border: none;
+}
+
+.btn-kfc-red:hover {
+    background-color: #c20024;
+    color: #fff;
+}
+
+
+/* =================================
+   CATEGORY CARDS
+================================= */
+
+.category-card {
+    background-color: var(--kfc-card-bg);
+    border: none;
+    border-radius: 6px;
+    overflow: hidden;
+    height: 100%;
+    transition: transform 0.2s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-3px);
+}
+
+.category-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+/* Category Title */
+.category-title {
+    font-weight: 800;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    padding: 1rem 0.5rem;
+    text-align: center;
+    margin: 0;
+}
+
+
+/* =================================
+   THREE RED STRIPES
+================================= */
+
+.kfc-stripes span {
+    display: inline-block;
+    width: 12px;
+    height: 28px;
+    background-color: var(--kfc-red);
+    margin-right: 6px;
+}
+
+
+/* =================================
+   FOOTER LINKS
+================================= */
+
+a.foot {
+    color: #dbdbdb;
+    text-decoration: none;
+    font-size: 0.85rem;
+    display: inline-block;
+    margin-bottom: 0.4rem;
+}
+
+a.foot:hover {
+    color: #fff;
+}
+
+
+/* =================================
+   APP STORE IMAGES
+================================= */
+
+.store {
+    width: 100%;
+    max-width: 120px;
+    height: auto;
+    display: block;
+}
+
+
+/* =================================
+   FOOTER SOCIAL ICONS
+================================= */
+
+footer .fa-brands {
+    font-size: 1.1rem;
+    margin-left: 0.75rem;
+    cursor: pointer;
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE ADJUSTMENTS
+================================= */
+
+@media (max-width: 576px) {
+
+    .kfc-logo {
+        font-size: 1.5rem;
+    }
+
+    .category-title {
+        font-size: 0.75rem;
+        padding: 0.75rem 0.25rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+}
+
+
+/* =================================
+   KFC MOBILE OFFCANVAS MENU
+================================= */
+
+.kfc-offcanvas {
+    width: 100% !important;
+    height: 100vh !important;
+    border: none;
+    background-color: white;
+}
+
+/* Menu Header */
+.menu-header {
+    height: 84px;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+    position: relative;
+}
+
+/* Close Button */
+.close-menu {
+    font-size: 1.8rem;
+    color: #111;
+    padding: 0;
+}
+
+/* Red Stripes */
+.menu-header .kfc-stripes {
+    display: flex;
+    gap: 12px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.menu-header .kfc-stripes span {
+    width: 23px;
+    height: 64px;
+    background-color: var(--kfc-red);
+    margin: 0;
+}
+
+/* Menu Body */
+.kfc-offcanvas .offcanvas-body {
+    padding: 25px 40px;
+    overflow-y: auto;
+}
+
+/* Heading */
+.cookin-heading {
+    font-size: 2.8rem;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 35px;
+}
+
+/* Sign In */
+.signin-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #111;
+    text-decoration: none;
+    margin-bottom: 65px;
+}
+
+.signin-link span {
+    font-size: 1.8rem;
+}
+
+/* Menu and Deals Cards */
+.side-menu-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--kfc-card-bg);
+    border-radius: 6px;
+    margin-bottom: 18px;
+    padding: 15px 25px;
+    min-height: 180px;
+    text-decoration: none;
+    color: #111;
+    overflow: hidden;
+}
+
+.side-menu-card span {
+    font-size: 1.5rem;
+    font-weight: 900;
+}
+
+.side-menu-card img {
+    width: 48%;
+    height: 150px;
+    object-fit: contain;
+}
+
+/* Support */
+.support-section {
+    background-color: var(--kfc-card-bg);
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.support-section summary {
+    padding: 25px;
+    font-size: 1.3rem;
+    font-weight: 900;
+    cursor: pointer;
+    border-bottom: 1px solid #ddd;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+}
+
+.support-section summary::after {
+    content: "⌃";
+}
+
+.support-section details:not([open]) summary::after {
+    content: "⌄";
+}
+
+.support-links {
+    padding: 25px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.support-links a {
+    color: #444;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+
+/* =================================
+   MOBILE OFFCANVAS RESPONSIVE
+================================= */
+
+@media (max-width: 767px) {
+
+    .kfc-offcanvas .offcanvas-body {
+        padding: 25px;
+    }
+
+    .cookin-heading {
+        font-size: 2.6rem;
+    }
+
+    .side-menu-card {
+        min-height: 170px;
+    }
+
+}
+
+
+/* =================================
+   KFC OFFERS CAROUSEL
+================================= */
+
+/* Carousel */
+#kfcOfferCarousel {
+    position: relative;
+    width: 100%;
+    padding: 0 55px;
+    overflow: hidden;
+}
+
+#kfcOfferCarousel .carousel-inner {
+    width: 100%;
+    overflow: hidden;
+}
+
+#kfcOfferCarousel .carousel-item {
+    width: 100%;
+    overflow: hidden;
+}
+
+
+/* Card Container */
+.kfc-offers-track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 22px;
+    width: 100%;
+}
+
+
+/* Offer Card */
+.kfc-offer-card {
+    flex: 0 0 calc((100% - 44px) / 3);
+    min-width: 0;
+    height: 520px;
+    background: #f7f6f5;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+
+/* Offer Image */
+.kfc-offer-image {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    background: #e4002b;
+}
+
+.kfc-offer-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* Offer Content */
+.kfc-offer-content {
+    width: 100%;
+    height: 270px;
+    padding: 24px 10px;
+    text-align: center;
+    background: #f7f6f5;
+}
+
+/* Offer Title */
+.kfc-offer-content h4 {
+    font-size: 19px;
+    font-weight: 900;
+    color: #252525;
+    margin-bottom: 25px;
+}
+
+/* Order Value */
+.kfc-offer-content p {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 32px;
+}
+
+/* View Details */
+.kfc-offer-content a {
+    display: block;
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 32px;
+    text-decoration: underline;
+}
+
+/* Apply Button */
+.kfc-apply-btn {
+    width: 175px;
+    height: 48px;
+    border: none;
+    border-radius: 30px;
+    background: #000;
+    color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.kfc-apply-btn:hover {
+    background: #e4002b;
+}
+
+
+/* =================================
+   BOOTSTRAP CAROUSEL ARROWS
+================================= */
+
+#kfcOfferCarousel .carousel-control-prev,
+#kfcOfferCarousel .carousel-control-next {
+    width: 42px;
+    height: 42px;
+    top: 45%;
+    transform: translateY(-50%);
+    background: #fff;
+    border-radius: 50%;
+    opacity: 1;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+#kfcOfferCarousel .carousel-control-prev {
+    left: 0;
+}
+
+#kfcOfferCarousel .carousel-control-next {
+    right: 0;
+}
+
+#kfcOfferCarousel .carousel-control-prev-icon,
+#kfcOfferCarousel .carousel-control-next-icon {
+    filter: invert(1);
+    width: 18px;
+    height: 18px;
+}
+
+
+/* =================================
+   TABLET RESPONSIVE OFFERS
+================================= */
+
+@media (min-width: 577px) and (max-width: 1199px) {
+
+    #kfcOfferCarousel {
+        padding: 0 45px;
+    }
+
+    .kfc-offers-track {
+        gap: 18px;
+    }
+
+    .kfc-offer-card {
+        flex: 0 0 calc((100% - 18px) / 2);
+        height: 500px;
+    }
+
+    .kfc-offer-image {
+        height: 220px;
+    }
+
+    .kfc-offer-content {
+        height: 280px;
+    }
+
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE OFFERS
+================================= */
+
+@media (max-width: 576px) {
+
+    #kfcOfferCarousel {
+        padding: 0 30px;
+    }
+
+    .kfc-offers-track {
+        gap: 0;
+        width: 100%;
+    }
+
+    .kfc-offer-card {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 100%;
+        height: 500px;
+    }
+
+    .kfc-offer-image {
+        height: 230px;
+    }
+
+    .kfc-offer-content {
+        height: 270px;
+        padding: 22px 8px;
+    }
+
+    .kfc-offer-content h4 {
+        font-size: 18px;
+    }
+
+    .kfc-apply-btn {
+        width: 175px;
+        height: 46px;
+    }
+
+    #kfcOfferCarousel .carousel-control-prev,
+    #kfcOfferCarousel .carousel-control-next {
+        width: 30px;
+        height: 30px;
+    }
+
+    #kfcOfferCarousel .carousel-control-prev-icon,
+    #kfcOfferCarousel .carousel-control-next-icon {
+        width: 14px;
+        height: 14px;
+    }
+
+}
