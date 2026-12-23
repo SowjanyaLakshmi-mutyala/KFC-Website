@@ -561,11 +561,11 @@ footer .fa-brands {
 }
 
 
-/* =================================
+/*=================================
    TABLET RESPONSIVE OFFERS
 ================================= */
 
-@media (min-width: 577px) and (max-width: 1199px) {
+ @media (min-width: 577px) and (max-width: 1199px) {
 
     #kfcOfferCarousel {
         padding: 0 45px;
@@ -595,7 +595,7 @@ footer .fa-brands {
    MOBILE RESPONSIVE OFFERS
 ================================= */
 
-@media (max-width: 576px) {
+ @media (max-width: 576px) {
 
     #kfcOfferCarousel {
         padding: 0 30px;
@@ -643,4 +643,60 @@ footer .fa-brands {
         height: 14px;
     }
 
+} 
+/* =================================
+   FOOTER ACCORDION (MOBILE)
+================================= */
+
+/* .kfc-footer-accordion .accordion-button {
+    box-shadow: none;
+    font-size: 0.95rem;
 }
+
+.kfc-footer-accordion .accordion-button:not(.collapsed) {
+    background-color: #212529;
+    color: #fff;
+    box-shadow: none;
+}
+
+.kfc-footer-accordion .accordion-button::after {
+    filter: invert(1);
+} */
+.kfc-footer { background: #202124; color: #fff; }
+
+.kfc-footer .foot {
+    display: block;
+    color: #ddd;
+    text-decoration: none;
+    font-size: .9rem;
+    padding: .25rem 0;
+}
+.kfc-footer .foot:hover { color: #fff; text-decoration: underline; }
+
+/* Mobile + tablet accordion */
+
+.footer-toggle {
+    width: 100%;
+    padding: 1.4rem 1.3rem;
+    background: none;
+    border: 0;
+    color: #fff;
+    font-weight: 600;
+}
+.footer-toggle i { font-size: .75rem; transition: transform .2s; }
+.footer-toggle:not(.collapsed) i { transform: rotate(180deg); }
+
+.store { width: 150px; max-width: 100%; height: auto; }
+
+.social {
+    width: 48px;
+    height: 48px;
+    line-height: 44px;
+    border: 2px solid #4a4b4f;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 1.1rem;
+    text-decoration: none;
+}
+.copyright { color: #bbb; font-size: .85rem; }
+
